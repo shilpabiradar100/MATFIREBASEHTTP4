@@ -1,0 +1,17 @@
+<div class="row">
+    <div class="col-md-12">
+        <mat-card class="mb-4 shadow-lg rounded">
+                <mat-card-title class="text-center m-2">
+                {{postObj.title}}
+            </mat-card-title>
+            <mat-card-content>
+                {{postObj.content}}
+            </mat-card-content>
+            <mat-divider></mat-divider>
+            <mat-card-actions class="justify-content-center">
+                <button mat-raised-button color="primary" class="mr-2" (click)="onEdit()">Edit</button>
+                <button mat-raised-button color="warn" (click)="onRemove()">Remove</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>

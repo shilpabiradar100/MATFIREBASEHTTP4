@@ -1,0 +1,37 @@
+<div class="row">
+    <mat-card class="p-4">
+        <h1 class="text-center text-primary">Add Post</h1>
+        <mat-card-content>
+            <form [formGroup]="postsForm" (ngSubmit)="onPostSubmit()">
+                <mat-form-field>
+                    <mat-label>Title</mat-label>
+                    <input matInput formControlName="title">
+                    <mat-error>
+                        <span>Title is required</span>
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>Content</mat-label>
+                    <textarea matInput formControlName="content"></textarea>
+                    <mat-error>
+                        <span>Content is required</span>
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>UserId</mat-label>
+                    <mat-select formControlName="userId">
+                        <mat-option *ngFor="let UserId of userIdArr" [value]="UserId">{{UserId}}</mat-option>
+                    </mat-select>
+                    <mat-error>
+                        <span>UserId is required</span>
+                    </mat-error>
+                </mat-form-field>
+                <mat-card-actions>
+                    <button type="submit" mat-raised-button color="primary" class="btn-block" *ngIf="!isEditMode">Add Post</button>
+                    <button type="button" mat-raised-button color="primary" class="btn-block" *ngIf="isEditMode" (click)="onUpdate()">Update Post</button>
+                </mat-card-actions>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+</div>
